@@ -1,214 +1,118 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Layers, 
-  Zap, 
-  Shield, 
-  Globe 
+  ShieldCheck, 
+  FolderSearch, 
+  LayoutList, 
+  RefreshCw 
 } from "lucide-react";
-import heroImage from "@/assets/hero-abstract.png";
+import fanChart from "@/assets/data-fan-chart.png";
 
 export default function Home() {
-  const fadeIn = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
+  const stats = [
+    { value: "96%", label: "Automated SLA Compliance", detail: "On-time delivery across agreed service levels." },
+    { value: "110X", label: "Faster Turnaround", detail: "Quick delivery with improved speed." },
+    { value: "85%", label: "Efficiency Gain", detail: "Improved performance through smarter processes." },
+    { value: "80%", label: "Reduced Time", detail: "Minimized turnaround for quicker delivery." },
+    { value: "70%", label: "Better Utilisation", detail: "Maximizing efficiency through smarter resource use." },
+    { value: "631%", label: "Volume Throughput via Automation", detail: "The amount of workload or transactions processed within a given time." },
+  ];
 
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+  const deliverItems = [
+    { title: "Validate", description: "Verify bibliographic details, priority claims, and assignee data with bulk downloads across jurisdictions—minimizing errors." },
+    { title: "Generate Documents", description: "Instantly create POA transmittals, 3.73 statements, and Office Action shells—automated from case data and claims." },
+    { title: "Search & Download", description: "Bulk-download US & non-US patents with translations, manage IDS references, and auto-calculate USPTO fees." },
+    { title: "Standardize", description: "Convert PDFs into USPTO-compliant formats and maintain consistent, accurate IP records." },
+  ];
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="fixed w-full z-50 bg-background/80 backdrop-blur-md border-b">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="text-xl font-bold font-display flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground">
-              <Layers size={20} />
-            </div>
-            Nexus
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-            <a href="#features" className="hover:text-primary transition-colors">Features</a>
-            <a href="#pricing" className="hover:text-primary transition-colors">Pricing</a>
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" className="hidden sm:inline-flex">Sign In</Button>
-            <Button>Get Started</Button>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-[#1A1A1E] text-white selection:bg-primary/30">
+      {/* Top Blue Arc */}
+      <div className="h-12 bg-[#1E88E5] rounded-b-[40px] mb-20"></div>
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
-            initial="initial"
-            animate="animate"
-            variants={staggerContainer}
-            className="space-y-8"
-          >
-            <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              v2.0 is now available
-            </motion.div>
-            
-            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
-              Build faster with <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">
-                Intelligent UI
-              </span>
-            </motion.h1>
-            
-            <motion.p variants={fadeIn} className="text-xl text-muted-foreground max-w-lg">
-              Create stunning digital experiences with our next-generation design system. 
-              Powered by advanced algorithms, crafted by humans.
-            </motion.p>
-            
-            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="h-12 px-8 text-base">
-                Start Building <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="h-12 px-8 text-base">
-                View Documentation
-              </Button>
-            </motion.div>
-
-            <motion.div variants={fadeIn} className="pt-8 flex items-center gap-8 text-muted-foreground">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full bg-muted border-2 border-background flex items-center justify-center text-xs font-bold">
-                    User
-                  </div>
-                ))}
-              </div>
-              <div className="text-sm">
-                <span className="font-bold text-foreground">5,000+</span> builders trust us
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-purple-500/20 rounded-3xl blur-3xl -z-10" />
-            <img 
-              src={heroImage} 
-              alt="Platform Interface" 
-              className="rounded-2xl shadow-2xl border border-white/10 w-full object-cover"
-            />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section id="features" className="py-24 bg-secondary/30">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Everything you need to scale</h2>
-            <p className="text-muted-foreground text-lg">
-              Our platform provides the foundational blocks to build enterprise-grade applications 
-              without the technical debt.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Zap,
-                title: "Lightning Fast",
-                description: "Optimized for speed with edge caching and instant deployments globally."
-              },
-              {
-                icon: Shield,
-                title: "Enterprise Security",
-                description: "Bank-grade encryption and SOC2 compliance out of the box."
-              },
-              {
-                icon: Globe,
-                title: "Global Scale",
-                description: "Deploy once, run everywhere. We handle the infrastructure complexity."
-              }
-            ].map((feature, i) => (
-              <Card key={i} className="bg-background/50 backdrop-blur border-none shadow-sm hover:shadow-md transition-all duration-300">
-                <CardContent className="p-8">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
-                    <feature.icon size={24} />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {feature.description}
-                  </p>
-                </CardContent>
-              </Card>
+      <div className="container mx-auto px-6 max-w-5xl pb-24">
+        {/* Stats Section */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 mb-24 items-center">
+          <div className="lg:col-span-2 grid grid-cols-2 gap-x-8 gap-y-12">
+            {stats.map((stat, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="space-y-1"
+              >
+                <div className="text-4xl font-bold tracking-tight">{stat.value}</div>
+                <div className="text-sm font-semibold text-white/90">{stat.label}</div>
+                <div className="text-xs text-white/50 leading-relaxed max-w-[200px]">{stat.detail}</div>
+              </motion.div>
             ))}
           </div>
+          <div className="hidden lg:block">
+            <motion.img 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              src={fanChart} 
+              alt="Data Visualization" 
+              className="w-full h-auto drop-shadow-2xl"
+            />
+          </div>
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-24 px-6">
-        <div className="container mx-auto">
-          <div className="bg-primary rounded-3xl p-12 md:p-24 text-center text-primary-foreground relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
-            
-            <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-              <h2 className="text-4xl md:text-5xl font-bold">Ready to transform your workflow?</h2>
-              <p className="text-primary-foreground/80 text-xl">
-                Join thousands of developers building the future of software today.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Button size="lg" variant="secondary" className="h-14 px-8 text-lg font-semibold text-primary">
-                  Get Started for Free
-                </Button>
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg bg-transparent border-primary-foreground/30 hover:bg-primary-foreground/10 text-primary-foreground">
-                  Contact Sales
-                </Button>
-              </div>
-              
-              <div className="pt-8 flex items-center justify-center gap-6 text-sm opacity-80">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 size={16} /> No credit card required
-                </span>
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 size={16} /> 14-day free trial
-                </span>
-              </div>
-            </div>
+        {/* What JUNE Delivers Section */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-[#E9ECEF] rounded-[32px] p-10 md:p-14 mb-24"
+        >
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-[#1A1A1E]">What JUNE Delivers</h2>
           </div>
-        </div>
-      </section>
+          
+          <div className="space-y-4 mb-14 text-sm text-[#343A40] max-w-4xl mx-auto">
+            {deliverItems.map((item, i) => (
+              <div key={i} className="flex gap-2">
+                <span className="text-[#1E88E5] font-bold">•</span>
+                <p>
+                  <span className="font-bold">{item.title}:</span> {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
 
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t bg-background">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2 font-bold font-display text-lg">
-            <div className="w-6 h-6 bg-primary rounded flex items-center justify-center text-primary-foreground">
-              <Layers size={14} />
-            </div>
-            Nexus
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center">
+            {[
+              { Icon: ShieldCheck, color: "text-[#1A3A5F]" },
+              { Icon: FolderSearch, color: "text-[#1E88E5]" },
+              { Icon: LayoutList, color: "text-[#5B6B78]" },
+              { Icon: RefreshCw, color: "text-[#1E88E5]" }
+            ].map(({ Icon, color }, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ scale: 1.1 }}
+                className={`${color} p-4`}
+              >
+                <Icon size={72} strokeWidth={1.5} />
+              </motion.div>
+            ))}
           </div>
-          <div className="text-sm text-muted-foreground">
-            © 2024 Nexus Inc. All rights reserved.
-          </div>
-        </div>
-      </footer>
+        </motion.div>
+
+        {/* Why Choose JUNE Section */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center max-w-2xl mx-auto"
+        >
+          <h2 className="text-3xl font-bold mb-6">Why Choose JUNE</h2>
+          <p className="text-white/70 leading-relaxed">
+            Built for IP professionals who demand accuracy. June simplifies 
+            complex filings with intelligent automation and complete 
+            transparency.
+          </p>
+        </motion.div>
+      </div>
     </div>
   );
 }
